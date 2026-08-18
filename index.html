@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Jyan Jyoti Navodaya Coaching Centre | M K Hubli</title>
+<meta name="description" content="Jyan Jyoti Navodaya Coaching Centre - JNVST Entrance Exam Coaching in M K Hubli, Karnataka">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0e1f33;
+    --navy-deep:#081422;
+    --gold:#d9a441;
+    --gold-light:#f2c874;
+    --cream:#fbf6ec;
+    --paper:#f4ede0;
+    --ink:#1c2a3a;
+    --muted:#6b7686;
+    --line:rgba(14,31,51,0.12);
+    --sunrise1:#f2c874;
+    --sunrise2:#e08a4f;
+    --sunrise3:#0e1f33;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:pan-x pan-y;
+  }
+  [lang-kn]{font-family:'Noto Sans Kannada','Poppins',sans-serif;}
+  [data-kn]{display:none;}
+  html.kn [data-en]{display:none;}
+  html.kn [data-kn]{display:inline;}
+  html.kn [data-kn].block{display:block;}
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+
+  /* ===== Loader ===== */
+  #loader{
+    position:fixed;inset:0;background:var(--navy-deep);
+    display:flex;align-items:center;justify-content:center;
+    z-index:9999;transition:opacity .6s ease, visibility .6s ease;
+  }
+  #loader.hide{opacity:0;visibility:hidden;}
+  .loader-mark{
+    display:flex;flex-direction:column;align-items:center;gap:16px;
+  }
+  .loader-logo-wrap{
+    width:78px;height:78px;border-radius:50%;position:relative;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .loader-logo-wrap::before{
+    content:'';position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg, var(--gold-light), var(--gold), var(--sunrise2), transparent, var(--gold-light));
+    animation:spin 1.1s linear infinite;
+  }
+  .loader-logo-wrap img{
+    position:relative;width:64px;height:64px;border-radius:50%;object-fit:cover;
+    border:3px solid var(--navy-deep);z-index:1;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .loader-text{color:var(--gold-light);font-size:13px;letter-spacing:3px;text-transform:uppercase;font-weight:500;}
+
+  /* ===== Top language bar ===== */
+  .topbar{
+    background:var(--navy-deep);color:var(--gold-light);
+    font-size:12.5px;padding:7px 0;
+  }
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
+  .topbar-info{display:flex;gap:18px;flex-wrap:wrap;opacity:.9;}
+  .topbar-info span{display:inline-flex;align-items:center;gap:5px;}
+
+  .lang-toggle{
+    position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:999px;padding:3px;cursor:pointer;width:132px;height:30px;
+  }
+  .lang-toggle .slider{
+    position:absolute;top:3px;left:3px;width:calc(50% - 3px);height:calc(100% - 6px);
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));border-radius:999px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.25);
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+    z-index:0;
+    will-change:transform;
+  }
+  .lang-toggle.kn-active .slider{transform:translateX(100%);}
+  .lang-toggle button{
+    position:relative;z-index:1;border:none;background:transparent;color:var(--gold-light);
+    font-family:'Poppins',sans-serif;font-size:11.5px;font-weight:600;
+    white-space:nowrap;display:flex;align-items:center;justify-content:center;
+    padding:0 6px;border-radius:999px;cursor:pointer;
+    transition:color .35s ease, transform .2s ease;
+  }
+  .lang-toggle button[data-lang="kn"]{font-family:'Noto Sans Kannada','Poppins',sans-serif;font-size:11px;}
+  .lang-toggle button.active{color:var(--navy-deep);}
+  .lang-toggle button:active{transform:scale(0.92);}
+
+  /* ===== Header / Nav ===== */
+  header.site{
+    position:sticky;top:0;z-index:500;
+    background:rgba(251,246,236,0.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .3s ease;
+  }
+  header.site.scrolled{box-shadow:0 6px 24px rgba(14,31,51,0.08);}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+  .brand{display:flex;align-items:center;gap:11px;}
+  .brand-mark{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(217,164,65,0.4);
+    overflow:hidden;flex-shrink:0;
+  }
+  .brand-mark img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .brand-name{line-height:1.15;}
+  .brand-name .t1{font-family:'Fraunces',serif;font-weight:700;font-size:18px;color:var(--navy);}
+  .brand-name .t2{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+
+  .navlinks{display:flex;gap:30px;align-items:center;}
+  .navlinks a{font-size:14.5px;font-weight:500;color:var(--navy);position:relative;padding:4px 0;}
+  .navlinks a::after{
+    content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--gold);
+    transition:width .3s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--navy);color:var(--cream)!important;padding:10px 20px!important;border-radius:999px;
+    font-weight:600!important;
+  }
+  .nav-cta::after{display:none;}
+  .nav-cta:hover{background:var(--gold);color:var(--navy-deep)!important;}
+
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+  .burger span{width:24px;height:2.5px;background:var(--navy);border-radius:2px;transition:all .3s ease;}
+  .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    display:none;position:fixed;top:0;right:0;height:100vh;width:78%;max-width:320px;
+    background:var(--navy-deep);z-index:600;padding:90px 30px 30px;
+    flex-direction:column;gap:26px;
+    transform:translateX(100%);transition:transform .45s cubic-bezier(.22,1,.36,1);
+  }
+  .mobile-menu.open{display:flex;transform:translateX(0);}
+  .mobile-menu a{color:var(--cream);font-size:18px;font-weight:500;}
+  .mobile-overlay{
+    display:none;position:fixed;inset:0;background:rgba(8,20,34,0.55);z-index:590;
+    opacity:0;transition:opacity .4s ease;
+  }
+  .mobile-overlay.open{display:block;opacity:1;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;padding:76px 0 90px;overflow:hidden;
+    background:
+      linear-gradient(180deg, rgba(251,246,236,0.94), rgba(244,237,224,0.96)),
+      url('https://ik.imagekit.io/2bihaekhf/jyan%20jyoti%20coaching/ChatGPT%20Image%20Aug%2018,%202026,%2012_27_36%20PM.png?updatedAt=1787036361167') center/cover no-repeat;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(217,164,65,0.28), transparent 60%),
+      radial-gradient(ellipse 700px 400px at 5% 110%, rgba(224,138,79,0.2), transparent 60%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:1;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(217,164,65,0.14);border:1px solid rgba(217,164,65,0.35);
+    color:#a3721f;font-size:12.5px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+    padding:7px 15px;border-radius:999px;margin-bottom:22px;
+    opacity:0;transform:translateY(14px);animation:riseIn .7s ease forwards .1s;
+  }
+  h1.hero-title{
+    font-family:'Fraunces',serif;font-weight:700;
+    font-size:clamp(34px,5vw,58px);line-height:1.07;color:var(--navy);
+    margin-bottom:20px;letter-spacing:-0.5px;
+    opacity:0;transform:translateY(20px);animation:riseIn .8s ease forwards .25s;
+  }
+  html.kn h1.hero-title{font-family:'Noto Sans Kannada',sans-serif;font-weight:700;letter-spacing:0;font-size:clamp(30px,4.6vw,48px);}
+  h1.hero-title .accent{color:var(--gold);position:relative;white-space:nowrap;}
+  .hero-sub{
+    font-size:17px;color:var(--muted);line-height:1.7;max-width:480px;margin-bottom:34px;
+    opacity:0;transform:translateY(20px);animation:riseIn .8s ease forwards .4s;
+  }
+  .hero-actions{
+    display:flex;gap:14px;flex-wrap:wrap;
+    opacity:0;transform:translateY(20px);animation:riseIn .8s ease forwards .55s;
+  }
+  @keyframes riseIn{to{opacity:1;transform:translateY(0);}}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:12px;
+    font-weight:600;font-size:15px;cursor:pointer;border:none;transition:transform .3s ease, box-shadow .3s ease, background .3s ease;
+  }
+  .btn-primary{background:var(--navy);color:var(--cream);box-shadow:0 10px 26px rgba(14,31,51,0.28);}
+  .btn-primary:hover{transform:translateY(-3px);background:#132a44;box-shadow:0 14px 32px rgba(14,31,51,0.35);}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:var(--navy-deep);box-shadow:0 10px 26px rgba(217,164,65,0.35);}
+  .btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(217,164,65,0.45);}
+  .btn-outline{background:transparent;border:1.5px solid var(--navy);color:var(--navy);}
+  .btn-outline:hover{background:var(--navy);color:var(--cream);}
+
+  .hero-stats{display:flex;gap:30px;margin-top:42px;flex-wrap:wrap;
+    opacity:0;transform:translateY(20px);animation:riseIn .8s ease forwards .7s;}
+  .stat b{font-family:'Fraunces',serif;font-size:26px;color:var(--navy);display:block;}
+  .stat span{font-size:12.5px;color:var(--muted);}
+
+  .hero-visual{position:relative;height:440px;}
+  .hero-card{
+    position:absolute;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(14,31,51,0.25);
+    animation:float 5s ease-in-out infinite;
+  }
+  .hero-card img{width:100%;height:100%;object-fit:cover;}
+  .hc1{width:78%;height:300px;top:0;right:0;animation-delay:0s;}
+  .hc2{width:52%;height:190px;bottom:0;left:0;animation-delay:1.2s;border:5px solid var(--cream);z-index:2;}
+  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+  .badge-float{
+    position:absolute;top:30px;left:-10px;background:var(--cream);border-radius:16px;
+    padding:14px 18px;box-shadow:0 14px 34px rgba(14,31,51,0.18);z-index:3;
+    display:flex;align-items:center;gap:11px;animation:float 5s ease-in-out infinite 0.6s;
+  }
+  .badge-float .dot{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:17px;}
+  .badge-float b{display:block;font-size:14px;color:var(--navy);}
+  .badge-float span{font-size:11px;color:var(--muted);}
+
+  /* ===== Section shared ===== */
+  section{padding:88px 0;}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 54px;}
+  .section-eyebrow{
+    font-size:12.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:block;
+  }
+  h2.section-title{
+    font-family:'Fraunces',serif;font-weight:700;font-size:clamp(28px,3.6vw,40px);color:var(--navy);line-height:1.15;
+  }
+  html.kn h2.section-title{font-family:'Noto Sans Kannada',sans-serif;font-size:clamp(24px,3.2vw,32px);}
+  .section-desc{color:var(--muted);font-size:15.5px;margin-top:14px;line-height:1.7;}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ===== About ===== */
+  .about{background:var(--navy-deep);color:var(--cream);position:relative;overflow:hidden;}
+  .about::before{
+    content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,164,65,0.14),transparent 70%);
+  }
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;position:relative;}
+  .about-img{border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.4);}
+  .about .section-eyebrow{color:var(--gold-light);}
+  .about h2.section-title{color:var(--cream);}
+  .about p{color:rgba(251,246,236,0.75);line-height:1.8;font-size:15.5px;margin:20px 0 28px;}
+  .about-points{display:grid;gap:16px;}
+  .about-point{display:flex;gap:14px;align-items:flex-start;}
+  .about-point .ic{
+    width:38px;height:38px;flex-shrink:0;border-radius:10px;background:rgba(217,164,65,0.16);
+    display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-size:17px;
+  }
+  .about-point b{display:block;font-size:15px;color:var(--cream);margin-bottom:2px;}
+  .about-point span{font-size:13.5px;color:rgba(251,246,236,0.6);}
+
+  /* ===== Programs ===== */
+  .programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .prog-card{
+    background:#fff;border-radius:18px;padding:32px 26px;border:1px solid var(--line);
+    transition:transform .4s ease, box-shadow .4s ease, border-color .4s ease;position:relative;overflow:hidden;
+  }
+  .prog-card:hover{transform:translateY(-8px);box-shadow:0 20px 46px rgba(14,31,51,0.12);border-color:transparent;}
+  .prog-card .num{
+    font-family:'Fraunces',serif;font-size:13px;color:var(--gold);font-weight:700;letter-spacing:1px;
+  }
+  .prog-icon{
+    width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    display:flex;align-items:center;justify-content:center;font-size:26px;margin:16px 0 20px;
+  }
+  .prog-card h3{font-family:'Fraunces',serif;font-size:19px;color:var(--navy);margin-bottom:10px;}
+  html.kn .prog-card h3{font-family:'Noto Sans Kannada',sans-serif;font-size:17px;}
+  .prog-card p{font-size:14px;color:var(--muted);line-height:1.65;}
+
+  /* ===== Why us / features ===== */
+  .why{background:var(--paper);}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .why-card{
+    background:var(--cream);border-radius:16px;padding:28px 22px;text-align:center;
+    border:1px solid var(--line);transition:transform .4s ease,box-shadow .4s ease;
+  }
+  .why-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(14,31,51,0.1);}
+  .why-icon{
+    width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 16px;
+  }
+  .why-card h4{font-size:15px;color:var(--navy);margin-bottom:8px;font-weight:600;}
+  .why-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+  /* ===== Gallery ===== */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:160px;gap:14px;
+  }
+  .g-item{border-radius:14px;overflow:hidden;position:relative;cursor:pointer;}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .g-item:hover img{transform:scale(1.1);}
+  .g-item::after{
+    content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(14,31,51,0.55),transparent 50%);
+    opacity:0;transition:opacity .4s ease;
+  }
+  .g-item:hover::after{opacity:1;}
+  .g1{grid-column:span 2;grid-row:span 2;}
+  .g2{grid-column:span 2;}
+  .g3{grid-column:span 1;}
+  .g4{grid-column:span 1;}
+  .g5{grid-column:span 2;}
+
+  /* ===== Toppers ===== */
+  .toppers{background:var(--navy-deep);color:var(--cream);position:relative;overflow:hidden;}
+  .toppers::before{
+    content:'';position:absolute;bottom:-120px;left:-80px;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,164,65,0.13),transparent 70%);
+  }
+  .toppers .section-eyebrow{color:var(--gold-light);}
+  .toppers h2.section-title{color:var(--cream);}
+  .toppers .section-desc{color:rgba(251,246,236,0.65);}
+  .topper-scroll{
+    display:flex;gap:22px;overflow-x:auto;padding:10px 4px 20px;scroll-snap-type:x mandatory;
+  }
+  .topper-scroll::-webkit-scrollbar{height:6px;}
+  .topper-scroll::-webkit-scrollbar-thumb{background:rgba(217,164,65,0.4);border-radius:10px;}
+  .topper-card{
+    flex:0 0 220px;scroll-snap-align:start;background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:20px;text-align:center;
+    transition:transform .4s ease,border-color .4s ease;
+  }
+  .topper-card:hover{transform:translateY(-6px);border-color:var(--gold);}
+  .topper-photo{
+    width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 14px;
+    border:3px solid var(--gold);
+  }
+  .topper-card b{display:block;font-size:15px;color:var(--cream);}
+  .topper-card span{display:block;font-size:12.5px;color:var(--gold-light);margin-top:4px;}
+
+  /* ===== Testimonial / review ===== */
+  .review-strip{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));padding:54px 0;text-align:center;
+  }
+  .review-strip .stars{font-size:26px;letter-spacing:4px;color:var(--navy-deep);margin-bottom:14px;}
+  .review-strip h3{font-family:'Fraunces',serif;font-size:24px;color:var(--navy-deep);margin-bottom:10px;}
+  html.kn .review-strip h3{font-family:'Noto Sans Kannada',sans-serif;font-size:20px;}
+  .review-strip p{color:#4a3411;font-size:14.5px;max-width:520px;margin:0 auto 22px;}
+
+  /* ===== Contact ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+  .contact-info{background:#fff;border-radius:20px;padding:38px;border:1px solid var(--line);}
+  .contact-row{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row .ic{
+    width:44px;height:44px;border-radius:12px;background:rgba(217,164,65,0.14);color:#a3721f;
+    display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;
+  }
+  .contact-row b{display:block;font-size:14px;color:var(--navy);margin-bottom:3px;}
+  .contact-row span, .contact-row a{font-size:14px;color:var(--muted);}
+  .contact-row a:hover{color:var(--gold);}
+  .map-wrap{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);height:100%;min-height:400px;}
+  .map-wrap iframe{width:100%;height:100%;min-height:400px;border:0;filter:grayscale(15%);}
+  .map-directions{
+    position:absolute;left:16px;bottom:16px;z-index:2;background:#fff;color:var(--navy);
+    font-size:13px;font-weight:700;padding:10px 16px;border-radius:100px;text-decoration:none;
+    box-shadow:0 6px 18px rgba(0,0,0,0.18);display:inline-flex;align-items:center;gap:6px;
+  }
+  .map-directions:hover{background:var(--gold);color:#fff;}
+
+  .form-box{background:#fff;border-radius:20px;padding:38px;border:1px solid var(--line);margin-top:26px;}
+  .form-box h3{font-family:'Fraunces',serif;font-size:20px;color:var(--navy);margin-bottom:20px;}
+  html.kn .form-box h3{font-family:'Noto Sans Kannada',sans-serif;font-size:18px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .form-box input, .form-box select, .form-box textarea{
+    width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;
+    font-family:'Poppins',sans-serif;font-size:14px;background:var(--cream);color:var(--ink);
+    transition:border-color .3s ease;
+  }
+  html.kn .form-box input, html.kn .form-box select, html.kn .form-box textarea{font-family:'Noto Sans Kannada',sans-serif;}
+  .form-box input:focus, .form-box select:focus, .form-box textarea:focus{outline:none;border-color:var(--gold);}
+  .form-box textarea{resize:vertical;min-height:90px;margin-bottom:16px;}
+  .form-box .btn{width:100%;justify-content:center;}
+
+  /* ===== FAQ ===== */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    padding:22px 4px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+    font-weight:600;color:var(--navy);font-size:15.5px;
+  }
+  .faq-q .plus{
+    width:26px;height:26px;flex-shrink:0;border-radius:50%;border:1.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;
+    transition:transform .35s ease;margin-left:14px;
+  }
+  .faq-item.open .plus{transform:rotate(135deg);background:var(--gold);color:#fff;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease, padding .4s ease;font-size:14.5px;color:var(--muted);line-height:1.7;padding:0 4px;}
+  .faq-item.open .faq-a{max-height:200px;padding:0 4px 22px;}
+
+  /* ===== Footer ===== */
+  footer{background:var(--navy-deep);color:rgba(251,246,236,0.7);padding:60px 0 24px;}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .footer-brand{display:flex;align-items:center;gap:11px;margin-bottom:14px;}
+  .footer-brand .brand-name .t1{color:var(--cream);}
+  footer p{font-size:13.5px;line-height:1.7;color:rgba(251,246,236,0.55);max-width:300px;}
+  footer h5{color:var(--cream);font-size:14px;margin-bottom:16px;letter-spacing:.5px;}
+  footer ul li{margin-bottom:11px;font-size:13.5px;}
+  footer ul li a:hover{color:var(--gold-light);}
+  .footer-bottom{padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:rgba(251,246,236,0.45);}
+
+  /* ===== Floating buttons ===== */
+  .fab-wrap{position:fixed;bottom:24px;right:22px;z-index:400;display:flex;flex-direction:column;gap:12px;align-items:flex-end;}
+  .fab{
+    width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:26px;box-shadow:0 10px 28px rgba(14,31,51,0.3);cursor:pointer;transition:transform .3s ease;
+  }
+  .fab:hover{transform:scale(1.1);}
+  .fab-wa{background:#25D366;color:#fff;animation:pulse 2.4s infinite;}
+  .fab-call{background:var(--navy);color:#fff;width:48px;height:48px;font-size:20px;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.5);}70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}}
+
+  /* ===== Scroll top ===== */
+  .scroll-top{
+    position:fixed;bottom:24px;left:22px;width:44px;height:44px;border-radius:50%;background:var(--navy);
+    color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:18px;
+    cursor:pointer;z-index:400;opacity:0;visibility:hidden;transition:all .3s ease;
+  }
+  .scroll-top.show{opacity:1;visibility:visible;}
+
+  /* ===== Responsive ===== */
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:340px;margin-top:20px;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-img{order:-1;}
+    .programs-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:720px){
+    .navlinks{display:none;}
+    .burger{display:flex;}
+    .topbar .wrap{justify-content:center;text-align:center;}
+    .topbar-info{justify-content:center;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px;}
+    .g1{grid-column:span 2;grid-row:span 1;height:auto;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+
+    /* Topbar tightened on small screens */
+    .topbar-info{font-size:11.5px;gap:12px;}
+    .topbar .wrap{padding:0 16px;}
+
+    /* Header brand text doesn't overlap burger */
+    .brand-name .t1{font-size:16px;}
+    .brand-name .t2{font-size:9.5px;}
+    nav{padding:12px 0;}
+    .wrap{padding:0 16px;}
+
+    /* Fabs sit clear of popup */
+    .fab-wrap{bottom:16px;right:14px;}
+    .scroll-top{bottom:16px;left:14px;width:40px;height:40px;font-size:16px;}
+
+    h1.hero-title{font-size:clamp(26px,7vw,34px)!important;}
+    html.kn h1.hero-title{font-size:clamp(22px,6vw,28px)!important;}
+    .hero{padding:44px 0 60px;}
+    .hero-actions .btn{flex:1;justify-content:center;font-size:13.5px;padding:12px 14px;}
+    .hero-stats{gap:20px;justify-content:space-between;}
+  }
+
+  @media(max-width:380px){
+    .topbar-info{flex-direction:column;gap:2px;align-items:center;}
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-mark">
+    <div class="loader-logo-wrap"><img src="https://ik.imagekit.io/2bihaekhf/jyan%20jyoti%20coaching/ChatGPT%20Image%20Aug%2018,%202026,%2012_27_36%20PM.png?updatedAt=1787036361167" alt="Jyan Jyoti Logo"></div>
+    <div class="loader-text">Jyan Jyoti</div>
+  </div>
+</div>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-info">
+      <span>📍 <span data-en>M K Hubli, Karnataka 591118</span><span data-kn>ಎಂ ಕೆ ಹುಬ್ಳಿ, ಕರ್ನಾಟಕ 591118</span></span>
+      <span>📞 <a href="tel:+919916220408">099162 20408</a></span>
+    </div>
+    <div class="lang-toggle" id="langToggle">
+      <div class="slider"></div>
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="kn">ಕನ್ನಡ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site" id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="brand">
+      <div class="brand-mark"><img src="https://ik.imagekit.io/2bihaekhf/jyan%20jyoti%20coaching/ChatGPT%20Image%20Aug%2018,%202026,%2012_27_36%20PM.png?updatedAt=1787036361167" alt="Jyan Jyoti Logo"></div>
+      <div class="brand-name">
+        <span class="t1" data-en>Jyan Jyoti</span><span class="t1" data-kn>ಜ್ಞಾನ ಜ್ಯೋತಿ</span>
+        <span class="t2" data-en>Navodaya Coaching</span><span class="t2" data-kn>ನವೋದಯ ಕೋಚಿಂಗ್</span>
+      </div>
+    </a>
+    <div class="navlinks">
+      <a href="#about" data-en>About</a><a href="#about" data-kn>ನಮ್ಮ ಬಗ್ಗೆ</a>
+      <a href="#programs" data-en>Programs</a><a href="#programs" data-kn>ಕೋರ್ಸ್‌ಗಳು</a>
+      <a href="#toppers" data-en>Toppers</a><a href="#toppers" data-kn>ಟಾಪರ್ಸ್</a>
+      <a href="#gallery" data-en>Gallery</a><a href="#gallery" data-kn>ಗ್ಯಾಲರಿ</a>
+      <a href="#contact" data-en>Contact</a><a href="#contact" data-kn>ಸಂಪರ್ಕ</a>
+      <a href="https://wa.me/919916220408" class="nav-cta" data-en>Enroll Now</a>
+      <a href="https://wa.me/919916220408" class="nav-cta" data-kn>ಸೇರ್ಪಡೆಗೊಳ್ಳಿ</a>
+    </div>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" data-en>About</a><a href="#about" data-kn>ನಮ್ಮ ಬಗ್ಗೆ</a>
+  <a href="#programs" data-en>Programs</a><a href="#programs" data-kn>ಕೋರ್ಸ್‌ಗಳು</a>
+  <a href="#toppers" data-en>Toppers</a><a href="#toppers" data-kn>ಟಾಪರ್ಸ್</a>
+  <a href="#gallery" data-en>Gallery</a><a href="#gallery" data-kn>ಗ್ಯಾಲರಿ</a>
+  <a href="#contact" data-en>Contact</a><a href="#contact" data-kn>ಸಂಪರ್ಕ</a>
+  <a href="https://wa.me/919916220408" data-en style="color:var(--gold-light);">WhatsApp Us →</a>
+  <a href="https://wa.me/919916220408" data-kn style="color:var(--gold-light);">WhatsApp ಮಾಡಿ →</a>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">✦ <span data-en>JNVST Entrance Coaching</span><span data-kn>ಜೆಎನ್‌ವಿಎಸ್‌ಟಿ ಪ್ರವೇಶ ಕೋಚಿಂಗ್</span></div>
+      <h1 class="hero-title">
+        <span data-en>Lighting the path to <span class="accent">Navodaya</span> success</span>
+        <span data-kn>ನವೋದಯ ಯಶಸ್ಸಿನ <span class="accent">ಬೆಳಕು</span></span>
+      </h1>
+      <p class="hero-sub" data-en>Jyan Jyoti Navodaya Coaching Centre in M K Hubli prepares Class 5 & 8 students for the Jawahar Navodaya Vidyalaya entrance exam with focused mentoring, daily practice tests, and a proven step-by-step method.</p>
+      <p class="hero-sub" data-kn>ಎಂ ಕೆ ಹುಬ್ಳಿಯ ಜ್ಞಾನ ಜ್ಯೋತಿ ನವೋದಯ ಕೋಚಿಂಗ್ ಸೆಂಟರ್, 5 ಮತ್ತು 8ನೇ ತರಗತಿ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಜವಾಹರ್ ನವೋದಯ ವಿದ್ಯಾಲಯ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗೆ ಗಮನ ಕೇಂದ್ರೀಕೃತ ಮಾರ್ಗದರ್ಶನ, ದೈನಂದಿನ ಅಭ್ಯಾಸ ಪರೀಕ್ಷೆಗಳೊಂದಿಗೆ ಸಿದ್ಧಗೊಳಿಸುತ್ತದೆ.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/919916220408?text=Namaste%2C%20I%20want%20admission%20details%20for%20Jyan%20Jyoti%20Navodaya%20Coaching" class="btn btn-gold">
+          <span>💬</span><span data-en>WhatsApp for Admission</span><span data-kn>ಪ್ರವೇಶಕ್ಕಾಗಿ WhatsApp</span>
+        </a>
+        <a href="tel:+919916220408" class="btn btn-outline">
+          <span>📞</span><span data-en>Call Now</span><span data-kn>ಈಗ ಕರೆ ಮಾಡಿ</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>500+</b><span data-en>Students Guided</span><span data-kn>ಮಾರ್ಗದರ್ಶಿತ ವಿದ್ಯಾರ್ಥಿಗಳು</span></div>
+        <div class="stat"><b>10+</b><span data-en>Years Experience</span><span data-kn>ವರ್ಷಗಳ ಅನುಭವ</span></div>
+        <div class="stat"><b>JNV</b><span data-en>Focused Curriculum</span><span data-kn>ಕೇಂದ್ರೀಕೃತ ಪಠ್ಯಕ್ರಮ</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card hc1"><img src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/201811/coaching.jpeg?size=690:388" alt="Students studying"></div>
+      <div class="hero-card hc2"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=700&auto=format&fit=crop" alt="Classroom"></div>
+      <div class="badge-float">
+        <div class="dot">🏆</div>
+        <div><b data-en>Result Oriented</b><b data-kn>ಫಲಿತಾಂಶ ಆಧಾರಿತ</b><span data-en>Since establishment</span><span data-kn>ಸ್ಥಾಪನೆಯಿಂದ</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=900&auto=format&fit=crop" alt="Teacher guiding students">
+    </div>
+    <div class="reveal">
+      <span class="section-eyebrow" data-en>About Us</span><span class="section-eyebrow" data-kn>ನಮ್ಮ ಬಗ್ಗೆ</span>
+      <h2 class="section-title" data-en>A trusted name for Navodaya preparation in M K Hubli</h2>
+      <h2 class="section-title" data-en style="display:none;"></h2>
+      <h2 class="section-title" data-kn>ಎಂ ಕೆ ಹುಬ್ಳಿಯ ವಿಶ್ವಾಸಾರ್ಹ ನವೋದಯ ತಯಾರಿ ಕೇಂದ್ರ</h2>
+      <p data-en>At Jyan Jyoti, we believe every rural and small-town child deserves a fair shot at Navodaya Vidyalaya. Our coaching blends disciplined daily practice, mental ability training, and warm mentorship so students walk into the exam hall with confidence, not fear.</p>
+      <p data-kn>ಪ್ರತಿ ಗ್ರಾಮೀಣ ಮಗುವಿಗೆ ನವೋದಯ ವಿದ್ಯಾಲಯದ ಸಮಾನ ಅವಕಾಶ ಸಿಗಬೇಕು ಎಂದು ಜ್ಞಾನ ಜ್ಯೋತಿಯಲ್ಲಿ ನಾವು ನಂಬುತ್ತೇವೆ. ನಮ್ಮ ಕೋಚಿಂಗ್ ಶಿಸ್ತುಬದ್ಧ ದೈನಂದಿನ ಅಭ್ಯಾಸ, ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ ತರಬೇತಿ ಮತ್ತು ಪ್ರೀತಿಯ ಮಾರ್ಗದರ್ಶನವನ್ನು ಸಂಯೋಜಿಸುತ್ತದೆ.</p>
+      <div class="about-points">
+        <div class="about-point">
+          <div class="ic">📘</div>
+          <div><b data-en>Structured Syllabus</b><b data-kn>ರಚನಾತ್ಮಕ ಪಠ್ಯಕ್ರಮ</b><span data-en>Mental Ability, Arithmetic & Language covered systematically</span><span data-kn>ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ, ಗಣಿತ ಮತ್ತು ಭಾಷೆ ವ್ಯವಸ್ಥಿತವಾಗಿ</span></div>
+        </div>
+        <div class="about-point">
+          <div class="ic">📝</div>
+          <div><b data-en>Weekly Mock Tests</b><b data-kn>ವಾರದ ಮಾದರಿ ಪರೀಕ್ಷೆಗಳು</b><span data-en>Real exam-pattern practice with instant feedback</span><span data-kn>ನಿಜವಾದ ಪರೀಕ್ಷಾ ಮಾದರಿಯ ಅಭ್ಯಾಸ</span></div>
+        </div>
+        <div class="about-point">
+          <div class="ic">👨‍🏫</div>
+          <div><b data-en>Experienced Faculty</b><b data-kn>ಅನುಭವಿ ಬೋಧಕ ವರ್ಗ</b><span data-en>Teachers who know exactly what JNVST demands</span><span data-kn>ಜೆಎನ್‌ವಿಎಸ್‌ಟಿ ಬೇಡಿಕೆ ತಿಳಿದ ಶಿಕ್ಷಕರು</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Programs -->
+<section id="programs">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-en>Programs</span><span class="section-eyebrow" data-kn>ಕೋರ್ಸ್‌ಗಳು</span>
+      <h2 class="section-title" data-en>Coaching built around the JNVST exam</h2>
+      <h2 class="section-title" data-kn>ಜೆಎನ್‌ವಿಎಸ್‌ಟಿ ಪರೀಕ್ಷೆಗೆ ಕೇಂದ್ರೀಕೃತ ಕೋಚಿಂಗ್</h2>
+      <p class="section-desc" data-en>Every batch follows a clear, time-tested roadmap from foundation to final revision.</p>
+      <p class="section-desc" data-kn>ಪ್ರತಿ ಬ್ಯಾಚ್ ಅಡಿಪಾಯದಿಂದ ಅಂತಿಮ ಪುನರಾವರ್ತನೆಯವರೆಗೆ ಸ್ಪಷ್ಟ ಮಾರ್ಗವನ್ನು ಅನುಸರಿಸುತ್ತದೆ.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card reveal">
+        <span class="num">01</span>
+        <div class="prog-icon">🧠</div>
+        <h3 data-en>Class 5 Foundation</h3><h3 data-en style="display:none;"></h3>
+        <h3 data-kn>5ನೇ ತರಗತಿ ಅಡಿಪಾಯ</h3>
+        <p data-en>Building core mental ability, arithmetic, and language skills for first-time JNVST aspirants.</p>
+        <p data-kn>ಜೆಎನ್‌ವಿಎಸ್‌ಟಿ ಆಕಾಂಕ್ಷಿಗಳಿಗೆ ಮೂಲಭೂತ ಮಾನಸಿಕ ಸಾಮರ್ಥ್ಯ, ಗಣಿತ ಮತ್ತು ಭಾಷಾ ಕೌಶಲ್ಯ ನಿರ್ಮಾಣ.</p>
+      </div>
+      <div class="prog-card reveal">
+        <span class="num">02</span>
+        <div class="prog-icon">📐</div>
+        <h3 data-en>Class 8 Lateral Entry</h3>
+        <h3 data-kn>8ನೇ ತರಗತಿ ಲ್ಯಾಟರಲ್ ಎಂಟ್ರಿ</h3>
+        <p data-en>Targeted prep for the lateral entry exam with advanced problem-solving practice.</p>
+        <p data-kn>ಸುಧಾರಿತ ಸಮಸ್ಯೆ ಪರಿಹಾರ ಅಭ್ಯಾಸದೊಂದಿಗೆ ಲ್ಯಾಟರಲ್ ಎಂಟ್ರಿ ಪರೀಕ್ಷೆಗೆ ಗುರಿಪಡಿಸಿದ ತಯಾರಿ.</p>
+      </div>
+      <div class="prog-card reveal">
+        <span class="num">03</span>
+        <div class="prog-icon">🎯</div>
+        <h3 data-en>Crash Revision Batch</h3>
+        <h3 data-kn>ಕ್ರ್ಯಾಶ್ ರಿವಿಷನ್ ಬ್ಯಾಚ್</h3>
+        <p data-en>Fast-paced final-month revision with daily mock tests before exam day.</p>
+        <p data-kn>ಪರೀಕ್ಷೆಯ ಮೊದಲು ದೈನಂದಿನ ಮಾದರಿ ಪರೀಕ್ಷೆಗಳೊಂದಿಗೆ ಅಂತಿಮ ತಿಂಗಳ ವೇಗದ ಪುನರಾವರ್ತನೆ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section class="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-en>Why Jyan Jyoti</span><span class="section-eyebrow" data-kn>ಏಕೆ ಜ್ಞಾನ ಜ್ಯೋತಿ</span>
+      <h2 class="section-title" data-en>What makes our students succeed</h2>
+      <h2 class="section-title" data-kn>ನಮ್ಮ ವಿದ್ಯಾರ್ಥಿಗಳ ಯಶಸ್ಸಿಗೆ ಕಾರಣ</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">👥</div>
+        <h4 data-en>Small Batches</h4><h4 data-kn>ಸಣ್ಣ ಬ್ಯಾಚ್‌ಗಳು</h4>
+        <p data-en>Personal attention for every child, no crowded classrooms.</p>
+        <p data-kn>ಪ್ರತಿ ಮಗುವಿಗೆ ವೈಯಕ್ತಿಕ ಗಮನ.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">📊</div>
+        <h4 data-en>Progress Tracking</h4><h4 data-kn>ಪ್ರಗತಿ ಟ್ರ್ಯಾಕಿಂಗ್</h4>
+        <p data-en>Parents get regular updates on test scores and improvement.</p>
+        <p data-kn>ಪೋಷಕರಿಗೆ ನಿಯಮಿತ ಪ್ರಗತಿ ಮಾಹಿತಿ.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🗣️</div>
+        <h4 data-en>Bilingual Teaching</h4><h4 data-kn>ದ್ವಿಭಾಷಾ ಬೋಧನೆ</h4>
+        <p data-en>Concepts explained in Kannada and English for full clarity.</p>
+        <p data-kn>ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಪರಿಕಲ್ಪನೆಗಳ ವಿವರಣೆ.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">💰</div>
+        <h4 data-en>Affordable Fees</h4><h4 data-kn>ಕೈಗೆಟುಕುವ ಶುಲ್ಕ</h4>
+        <p data-en>Quality coaching priced fairly for local families.</p>
+        <p data-kn>ಸ್ಥಳೀಯ ಕುಟುಂಬಗಳಿಗೆ ನ್ಯಾಯಯುತ ಬೆಲೆ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Toppers -->
+<section class="toppers" id="toppers">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-en>Our Pride</span><span class="section-eyebrow" data-kn>ನಮ್ಮ ಹೆಮ್ಮೆ</span>
+      <h2 class="section-title" data-en>Toppers who lit the way</h2>
+      <h2 class="section-title" data-kn>ದಾರಿ ಬೆಳಗಿಸಿದ ಟಾಪರ್ಸ್</h2>
+      <p class="section-desc" data-en>Selected students from our recent Navodaya batches.</p>
+      <p class="section-desc" data-kn>ಇತ್ತೀಚಿನ ಬ್ಯಾಚ್‌ಗಳಿಂದ ಆಯ್ಕೆಯಾದ ವಿದ್ಯಾರ್ಥಿಗಳು.</p>
+    </div>
+    <div class="topper-scroll reveal">
+      <div class="topper-card">
+        <img class="topper-photo" src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=300&auto=format&fit=crop" alt="Topper">
+        <b>Sharan H.</b><span data-en>JNV Shivamogga 2024</span><span data-kn>ಜೆಎನ್‌ವಿ ಶಿವಮೊಗ್ಗ 2024</span>
+      </div>
+      <div class="topper-card">
+        <img class="topper-photo" src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?q=80&w=300&auto=format&fit=crop" alt="Topper">
+        <b>Deeksha P.</b><span data-en>JNV Haveri 2024</span><span data-kn>ಜೆಎನ್‌ವಿ ಹಾವೇರಿ 2024</span>
+      </div>
+      <div class="topper-card">
+        <img class="topper-photo" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=300&auto=format&fit=crop" alt="Topper">
+        <b>Rakshith N.</b><span data-en>JNV Gadag 2023</span><span data-kn>ಜೆಎನ್‌ವಿ ಗದಗ 2023</span>
+      </div>
+      <div class="topper-card">
+        <img class="topper-photo" src="https://images.unsplash.com/photo-1587691592099-24045742c181?q=80&w=300&auto=format&fit=crop" alt="Topper">
+        <b>Anjali R.</b><span data-en>JNV Haveri 2023</span><span data-kn>ಜೆಎನ್‌ವಿ ಹಾವೇರಿ 2023</span>
+      </div>
+      <div class="topper-card">
+        <img class="topper-photo" src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=300&auto=format&fit=crop" alt="Topper">
+        <b>Vinay K.</b><span data-en>JNV Shivamogga 2023</span><span data-kn>ಜೆಎನ್‌ವಿ ಶಿವಮೊಗ್ಗ 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-en>Gallery</span><span class="section-eyebrow" data-kn>ಗ್ಯಾಲರಿ</span>
+      <h2 class="section-title" data-en>A glimpse into our classroom</h2>
+      <h2 class="section-title" data-kn>ನಮ್ಮ ತರಗತಿಯ ಒಂದು ನೋಟ</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g-item g1"><img src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/201811/coaching.jpeg?size=690:388" alt="Classroom"></div>
+      <div class="g-item g2"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="Students"></div>
+      <div class="g-item g3"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=600&auto=format&fit=crop" alt="Teaching"></div>
+      <div class="g-item g4"><img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=600&auto=format&fit=crop" alt="Study"></div>
+      <div class="g-item g5"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop" alt="Group study"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Review strip -->
+<div class="review-strip">
+  <div class="wrap">
+    <div class="stars">★★★★★</div>
+    <h3 data-en>Loved by parents & students</h3><h3 data-kn>ಪೋಷಕರು ಮತ್ತು ವಿದ್ಯಾರ್ಥಿಗಳ ನೆಚ್ಚಿನ</h3>
+    <p data-en>"Best coaching for Navodaya near M K Hubli. My daughter cleared the exam in her first attempt!"</p>
+    <p data-kn>"ಎಂ ಕೆ ಹುಬ್ಳಿ ಬಳಿ ನವೋದಯಕ್ಕೆ ಅತ್ಯುತ್ತಮ ಕೋಚಿಂಗ್. ನನ್ನ ಮಗಳು ಮೊದಲ ಪ್ರಯತ್ನದಲ್ಲೇ ಪರೀಕ್ಷೆ ಪಾಸ್ ಮಾಡಿದಳು!"</p>
+    <a href="https://wa.me/919916220408" class="btn btn-primary" style="display:inline-flex;">
+      <span data-en>Talk to Us on WhatsApp</span><span data-kn>WhatsApp ನಲ್ಲಿ ಮಾತನಾಡಿ</span>
+    </a>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:780px;">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-en>FAQs</span><span class="section-eyebrow" data-kn>ಪ್ರಶ್ನೋತ್ತರಗಳು</span>
+      <h2 class="section-title" data-en>Common questions</h2>
+      <h2 class="section-title" data-kn>ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು</h2>
+    </div>
+    <div class="reveal">
+      <div class="faq-item open">
+        <div class="faq-q"><span data-en>Which classes do you coach for JNVST?</span><span data-kn>ಜೆಎನ್‌ವಿಎಸ್‌ಟಿಗೆ ಯಾವ ತರಗತಿಗಳಿಗೆ ಕೋಚಿಂಗ್ ನೀಡುತ್ತೀರಿ?</span><span class="plus">+</span></div>
+        <div class="faq-a"><span data-en>We coach students for both the Class 5 entrance exam and the Class 8 lateral entry exam for Jawahar Navodaya Vidyalaya.</span><span data-kn>ನಾವು 5ನೇ ತರಗತಿ ಪ್ರವೇಶ ಪರೀಕ್ಷೆ ಮತ್ತು 8ನೇ ತರಗತಿ ಲ್ಯಾಟರಲ್ ಎಂಟ್ರಿ ಪರೀಕ್ಷೆ ಎರಡಕ್ಕೂ ಕೋಚಿಂಗ್ ನೀಡುತ್ತೇವೆ.</span></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span data-en>Where is the centre located?</span><span data-kn>ಕೇಂದ್ರ ಎಲ್ಲಿದೆ?</span><span class="plus">+</span></div>
+        <div class="faq-a"><span data-en>We are located at M K Hubli, Karnataka 591118, easily accessible for local students.</span><span data-kn>ನಾವು ಎಂ ಕೆ ಹುಬ್ಳಿ, ಕರ್ನಾಟಕ 591118 ರಲ್ಲಿದ್ದೇವೆ.</span></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span data-en>How can I get admission details?</span><span data-kn>ಪ್ರವೇಶ ಮಾಹಿತಿ ಹೇಗೆ ಪಡೆಯುವುದು?</span><span class="plus">+</span></div>
+        <div class="faq-a"><span data-en>Simply message us on WhatsApp or call 099162 20408 and our team will guide you through the admission process.</span><span data-kn>WhatsApp ನಲ್ಲಿ ಸಂದೇಶ ಕಳುಹಿಸಿ ಅಥವಾ 099162 20408 ಗೆ ಕರೆ ಮಾಡಿ.</span></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span data-en>Do you conduct mock tests?</span><span data-kn>ಮಾದರಿ ಪರೀಕ್ಷೆಗಳನ್ನು ನಡೆಸುತ್ತೀರಾ?</span><span class="plus">+</span></div>
+        <div class="faq-a"><span data-en>Yes, weekly mock tests in the actual JNVST pattern are part of every batch, with detailed feedback.</span><span data-kn>ಹೌದು, ಪ್ರತಿ ಬ್ಯಾಚ್‌ನಲ್ಲಿ ವಾರದ ಮಾದರಿ ಪರೀಕ್ಷೆಗಳಿವೆ.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="why" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow" data-en>Get in Touch</span><span class="section-eyebrow" data-kn>ಸಂಪರ್ಕಿಸಿ</span>
+      <h2 class="section-title" data-en>Visit or contact us</h2>
+      <h2 class="section-title" data-kn>ಭೇಟಿ ನೀಡಿ ಅಥವಾ ಸಂಪರ್ಕಿಸಿ</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info">
+          <div class="contact-row">
+            <div class="ic">📍</div>
+            <div><b data-en>Address</b><b data-kn>ವಿಳಾಸ</b><span data-en>M K Hubli, Karnataka 591118</span><span data-kn>ಎಂ ಕೆ ಹುಬ್ಳಿ, ಕರ್ನಾಟಕ 591118</span></div>
+          </div>
+          <div class="contact-row">
+            <div class="ic">📞</div>
+            <div><b data-en>Phone</b><b data-kn>ದೂರವಾಣಿ</b><a href="tel:+919916220408">099162 20408</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="ic">💬</div>
+            <div><b>WhatsApp</b><a href="https://wa.me/919916220408">+91 99162 20408</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="ic">🕒</div>
+            <div><b data-en>Hours</b><b data-kn>ಸಮಯ</b><span data-en>Mon – Sat, 9:00 AM – 7:00 PM</span><span data-kn>ಸೋಮ – ಶನಿ, ಬೆಳಗ್ಗೆ 9 – ಸಂಜೆ 7</span></div>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <h3 data-en>Request a Callback</h3><h3 data-kn>ಕಾಲ್‌ಬ್ಯಾಕ್ ವಿನಂತಿಸಿ</h3>
+          <form id="admForm">
+            <div class="form-row">
+              <input type="text" placeholder="Student Name" id="fName" required>
+              <input type="tel" placeholder="Parent Phone" id="fPhone" required>
+            </div>
+            <div class="form-row">
+              <select id="fClass" required>
+                <option value="" data-en>Applying for Class</option>
+                <option value="Class 5">Class 5</option>
+                <option value="Class 8">Class 8</option>
+              </select>
+              <input type="text" placeholder="Village / Town" id="fPlace">
+            </div>
+            <textarea placeholder="Message (optional)" id="fMsg"></textarea>
+            <button type="submit" class="btn btn-gold">
+              <span data-en>Send via WhatsApp</span><span data-kn>WhatsApp ಮೂಲಕ ಕಳುಹಿಸಿ</span>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="map-wrap reveal">
+        <iframe src="https://maps.google.com/maps?q=M+K+Hubli%2C+Karnataka+591118&t=&z=13&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+        <a class="map-directions" href="https://www.google.com/maps/search/?api=1&query=M+K+Hubli%2C+Karnataka+591118" target="_blank" rel="noopener" data-en>📍 Get Directions</a>
+        <a class="map-directions" href="https://www.google.com/maps/search/?api=1&query=M+K+Hubli%2C+Karnataka+591118" target="_blank" rel="noopener" data-kn>📍 ದಿಕ್ಕುಗಳನ್ನು ಪಡೆಯಿರಿ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="brand-mark"><img src="https://ik.imagekit.io/2bihaekhf/jyan%20jyoti%20coaching/ChatGPT%20Image%20Aug%2018,%202026,%2012_27_36%20PM.png?updatedAt=1787036361167" alt="Jyan Jyoti Logo"></div>
+          <div class="brand-name">
+            <span class="t1" data-en>Jyan Jyoti</span><span class="t1" data-kn>ಜ್ಞಾನ ಜ್ಯೋತಿ</span>
+            <span class="t2" data-en>Navodaya Coaching</span><span class="t2" data-kn>ನವೋದಯ ಕೋಚಿಂಗ್</span>
+          </div>
+        </div>
+        <p data-en>Guiding students of M K Hubli towards Navodaya Vidyalaya success through disciplined, caring coaching.</p>
+        <p data-kn>ಶಿಸ್ತುಬದ್ಧ, ಕಾಳಜಿಯ ಕೋಚಿಂಗ್ ಮೂಲಕ ಎಂ ಕೆ ಹುಬ್ಳಿ ವಿದ್ಯಾರ್ಥಿಗಳನ್ನು ನವೋದಯ ವಿದ್ಯಾಲಯ ಯಶಸ್ಸಿನತ್ತ ಮಾರ್ಗದರ್ಶನ.</p>
+      </div>
+      <div>
+        <h5 data-en>Quick Links</h5><h5 data-kn>ತ್ವರಿತ ಲಿಂಕ್‌ಗಳು</h5>
+        <ul>
+          <li><a href="#about" data-en>About Us</a><a href="#about" data-kn>ನಮ್ಮ ಬಗ್ಗೆ</a></li>
+          <li><a href="#programs" data-en>Programs</a><a href="#programs" data-kn>ಕೋರ್ಸ್‌ಗಳು</a></li>
+          <li><a href="#toppers" data-en>Toppers</a><a href="#toppers" data-kn>ಟಾಪರ್ಸ್</a></li>
+          <li><a href="#contact" data-en>Contact</a><a href="#contact" data-kn>ಸಂಪರ್ಕ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-en>Contact</h5><h5 data-kn>ಸಂಪರ್ಕ</h5>
+        <ul>
+          <li>📍 <span data-en>M K Hubli, Karnataka 591118</span><span data-kn>ಎಂ ಕೆ ಹುಬ್ಳಿ, ಕರ್ನಾಟಕ 591118</span></li>
+          <li>📞 <a href="tel:+919916220408">099162 20408</a></li>
+          <li>💬 <a href="https://wa.me/919916220408">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-en>© 2026 Jyan Jyoti Navodaya Coaching Centre. All rights reserved.</span>
+      <span data-kn>© 2026 ಜ್ಞಾನ ಜ್ಯೋತಿ ನವೋದಯ ಕೋಚಿಂಗ್ ಸೆಂಟರ್. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</span>
+      <span data-en>Website by Vijay.Leads</span>
+      <span data-kn>ವಿನ್ಯಾಸ: Vijay.Leads</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating action buttons -->
+<div class="fab-wrap">
+  <a href="https://wa.me/919916220408?text=Namaste%2C%20I%20want%20admission%20details" class="fab fab-wa" aria-label="WhatsApp">💬</a>
+  <a href="tel:+919916220408" class="fab fab-call" aria-label="Call">📞</a>
+</div>
+<div class="scroll-top" id="scrollTop">↑</div>
+
+<!-- Review popup -->
+<script>
+// ---- Loader ----
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 900);
+});
+
+// ---- Language toggle ----
+(function(){
+  const html = document.documentElement;
+  const toggle = document.getElementById('langToggle');
+  const buttons = document.querySelectorAll('.lang-toggle button');
+  function setLang(lang){
+    if(lang === 'kn'){ html.classList.add('kn'); toggle.classList.add('kn-active'); }
+    else { html.classList.remove('kn'); toggle.classList.remove('kn-active'); }
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    try{ sessionStorage.setItem('jj_lang', lang); }catch(e){}
+  }
+  buttons.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  let saved = 'en';
+  try{ saved = sessionStorage.getItem('jj_lang') || 'en'; }catch(e){}
+  setLang(saved);
+})();
+
+// ---- Header scroll shadow ----
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 500);
+});
+
+// ---- Mobile menu ----
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+const overlay = document.getElementById('mobileOverlay');
+function toggleMenu(open){
+  burger.classList.toggle('open', open);
+  mobileMenu.classList.toggle('open', open);
+  overlay.classList.toggle('open', open);
+}
+burger.addEventListener('click', () => toggleMenu(!mobileMenu.classList.contains('open')));
+overlay.addEventListener('click', () => toggleMenu(false));
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+// ---- Scroll reveal ----
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// ---- FAQ accordion ----
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+
+// ---- Scroll to top ----
+document.getElementById('scrollTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// ---- Admission form -> WhatsApp ----
+document.getElementById('admForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('fName').value;
+  const phone = document.getElementById('fPhone').value;
+  const cls = document.getElementById('fClass').value;
+  const place = document.getElementById('fPlace').value;
+  const msg = document.getElementById('fMsg').value;
+  const text = `Namaste, I am interested in admission at Jyan Jyoti Navodaya Coaching.%0AStudent Name: ${encodeURIComponent(name)}%0AParent Phone: ${encodeURIComponent(phone)}%0AClass: ${encodeURIComponent(cls)}%0APlace: ${encodeURIComponent(place)}%0AMessage: ${encodeURIComponent(msg)}`;
+  window.open(`https://wa.me/919916220408?text=${text}`, '_blank');
+});
+
+// Disable pinch-to-zoom gestures
+document.addEventListener('gesturestart', e => e.preventDefault());
+</script>
+
+</body>
+</html>
